@@ -22,7 +22,7 @@ query ProfileActivity($login: String!) {
   }
 }
 """
-PALETTE = ("#20323b", "#174b43", "#207d65", "#2ab68a", "#48e4ae")
+PALETTE = ("#1c303c", "#185750", "#138570", "#21c89b", "#5ff8bc")
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "activity.svg"
 
@@ -73,14 +73,37 @@ def render(calendar: dict) -> str:
     last = max(date for _, date in cells.values())
     start = min(date for _, date in cells.values())
 
-    # 53 weeks fit in the viewBox comfortably at a 16 px pitch.
-    width, height = 1000, 245
-    dx = dy = 16
-    ox, oy = 90, 91
-    side = 12
-    duration = 34.0
-    cycle = [(x, y) for x in range(len(weeks)) for y in (range(7) if x % 2 == 0 else range(6, -1, -1))]
-    visit = {cell: i for i, cell in enumerate(cycle)}
+    dx = dy = 17
+    ox, oy = 69, 103
+    side = 13
+    # Visit active columns from left to right. Cross empty stretches in gentle steps.
+    y = 3
+    cycle = [(-1, y)]
+    for x in range(len(weeks)):
+        targets = [row for row in range(7) if cells.get((x, row), (0,))[0]]
+        cycle.append((x, y))
+        if not targets and x % 5 == 2:
+            targets = [1 if (x // 5) % 2 == 0 else 5]
+        if targets and abs(y - targets[-1]) < abs(y - targets[0]):
+            targets.reverse()
+        for row in targets:
+            while y != row:
+                y += 1 if y < row else -1
+                cycle.append((x, y))
+    cycle.append((len(weeks), y))
+    # One shared clock. Include the tail exit and a pause showing the restored grid.
+    steps = len(cycle) + 22
+    duration = f"{steps * 0.145:.3f}s"
+    def clock(i):
+        return f"{i / steps:.9f}"
+    hits = {}
+    for i, point in enumerate(cycle):
+        if cells.get(point, (0,))[0]:
+            hits.setdefault(point, i)
+    assert len(hits) == active
+    restore = clock(len(cycle) + 8)
+    shared = f'dur="{duration}" repeatCount="indefinite"'
+    flashes = []
 
     def pos(x, y):
         return ox + x * dx, oy + y * dy
@@ -97,13 +120,19 @@ def render(calendar: dict) -> str:
         color = PALETTE[level(count)]
         animation = ""
         if count > 0:
-            # Temporarily dim squares just after the snake's head passes them.
-            t = max(0.001, min(0.98, visit[(x, y)] / max(1, len(cycle) - 1) * 0.96 + 0.005))
+            i = hits[x, y]
+            # Change only after arrival, including on vertical turns.
+            t = clock(i + 0.04)
             animation = (
-                f'<animate attributeName="fill" values="{color};{PALETTE[0]};{PALETTE[0]}" '
-                f'keyTimes="0;{t:.5f};1" calcMode="discrete" dur="{duration}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="fill" values="{color};{PALETTE[0]};{color};{color}" '
+                f'keyTimes="0;{t};{restore};1" calcMode="discrete" {shared}/>'
             )
-        calendar_svg.append(f'<rect x="{px-6}" y="{py-6}" width="{side}" height="{side}" rx="2.6" fill="{color}">'
+            flashes.append(
+                f'<circle cx="{px}" cy="{py}" r="0" fill="none" stroke="#76ffda" stroke-width="1.6" opacity="0">'
+                f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{t};{clock(i+.22)};{clock(i+2.6)};1" {shared}/>'
+                f'<animate attributeName="r" values="7;7;18;18" keyTimes="0;{t};{clock(i+2.6)};1" {shared}/></circle>'
+            )
+        calendar_svg.append(f'<rect class="day" style="--day:{color}" x="{px-6.5}" y="{py-6.5}" width="{side}" height="{side}" rx="2.6" fill="{color}">'
                             f'<title>{date.isoformat()}: {count} contributions</title>{animation}</rect>')
 
     # Month labels: first actual date of each new month, with spacing to avoid collisions.
@@ -114,41 +143,50 @@ def render(calendar: dict) -> str:
         k = (date.year, date.month)
         if k not in seen:
             seen.add(k)
+            if date == start and date.day > 10 and (last - start).days > 31:
+                continue
             if x * dx - prev_x >= 41:
-                labels.append(f'<text x="{ox+x*dx-6}" y="73">{date.strftime("%b")}</text>')
+                labels.append(f'<text x="{ox+x*dx-6}" y="82">{date.strftime("%b")}</text>')
                 prev_x = x * dx
 
-    # Serpentine path is a genuine traversal of the visible contribution grid.
-    points = [pos(x, y) for x, y in cycle]
-    path = "M" + " L".join(f"{x} {y}" for x, y in points)
     snake = []
-    for i, (radius, color) in enumerate(((4.5, "#a5ffce"), (4.1, "#6cf2b6"), (3.8, "#3bd6a3"), (3.3, "#35af8b"))):
-        # A slight delay keeps body segments behind the lead circle.
-        snake.append(f'<circle r="{radius}" fill="{color}" stroke="#0b1720" stroke-width=".5">'
-                     f'<animateMotion path="{path}" dur="{duration}s" begin="{-((3-i)*.095):.3f}s" '
-                     'repeatCount="indefinite" calcMode="paced"/></circle>')
-    # Fixed SVG fallback remains a fully legible contribution calendar without animation support.
-    legend = "".join(f'<rect x="{750+i*17}" y="217" width="12" height="12" rx="2.5" fill="{color}"/>' for i, color in enumerate(PALETTE))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">
-<title id="title">GitHub contribution activity</title>
-<desc id="description">{total} contributions; {active} active days; {start.isoformat()} through {last.isoformat()}. An animated snake traverses the actual contribution calendar.</desc>
-<rect x="1" y="1" width="998" height="243" rx="14" fill="#0b1720" stroke="#27424b"/>
-<g font-family="system-ui,Arial,sans-serif">
-<text x="29" y="30" fill="#35e4ac" font-size="12" font-weight="700" letter-spacing="2">CONTRIBUTION ACTIVITY</text>
-<text x="29" y="55" font-size="19" font-weight="700" fill="#eaf9f4">{total:,} contributions</text>
-<text x="265" y="54" font-size="13" fill="#9bb3bc">{active} active days</text>
-<text x="972" y="30" text-anchor="end" font-size="11" fill="#839ba5">{start.isoformat()} — {last.isoformat()}</text>
-<text x="29" y="{oy+dy+4}" fill="#91a8b2" font-size="11">Mon</text>
-<text x="29" y="{oy+3*dy+4}" fill="#91a8b2" font-size="11">Wed</text>
-<text x="29" y="{oy+5*dy+4}" fill="#91a8b2" font-size="11">Fri</text>
-<g fill="#91a8b2" font-size="11">{''.join(labels)}</g>
+    colors = ['#fff8d5', '#ffe28c', '#ffc973', '#ffa668', '#f28260', '#cd635c', '#9c5261']
+    for lag, color in enumerate(colors):
+        # Shift the coordinates, never the animation clock. Keep all segments off-grid at reset.
+        points = [(-1, 3)] * lag + cycle
+        points += [points[-1]] * (steps + 1 - len(points))
+        values = ';'.join(f'{a} {b}' for a, b in (pos(*q) for q in points))
+        size = 14 - lag
+        face = ('<circle cx="3" cy="-2.7" r="1.5" fill="#19242b"/>'
+                '<circle cx="3" cy="2.7" r="1.5" fill="#19242b"/>') if not lag else ''
+        snake.append(
+            f'<g transform="translate(-60 -60)"><rect x="{-size/2}" y="{-size/2}" width="{size}" height="{size}" '
+            f'rx="{size*.39:.2f}" fill="{color}" stroke="#0a1823" stroke-width="1"/>{face}'
+            f'<animateTransform attributeName="transform" type="translate" values="{values}" calcMode="linear" {shared}/></g>'
+        )
+    legend = ''.join(f'<rect x="{839+i*18}" y="237" width="13" height="13" rx="3" fill="{color}"/>' for i,color in enumerate(PALETTE))
+    days = ''.join(f'<text x="23" y="{oy+dy*j+4}">{label}</text>' for j,label in [(1,'Mon'),(3,'Wed'),(5,'Fri')])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="268" viewBox="0 0 1000 268" role="img" aria-labelledby="title description">
+<title id="title">ElianProtocol · Contribution trail</title>
+<desc id="description">{total} contributions on {active} active days. {start} through {last}.</desc>
+<defs>
+<linearGradient id="panel" x2="1" y2=".6"><stop stop-color="#103134"/><stop offset=".58" stop-color="#0b1823"/><stop offset="1" stop-color="#101c2a"/></linearGradient>
+<clipPath id="grid"><rect x="{ox-8}" y="{oy-9}" width="{len(weeks)*dx-1}" height="120"/></clipPath>
+<style>@media (prefers-reduced-motion: reduce) {{.motion {{display:none}} .day {{fill:var(--day)!important}}}}</style>
+</defs>
+<rect x="1" y="1" width="998" height="266" rx="17" fill="url(#panel)" stroke="#284553"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<path d="M25 35h8l5-12 8 24 6-12h9" fill="none" stroke="#55edbe" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74" y="41" fill="#eafff8" font-size="19" font-weight="700">Contribution trail</text>
+<text x="975" y="40" text-anchor="end" font-size="15" fill="#b3cbd3"><tspan fill="#64f4c4" font-weight="700">{total:,}</tspan> contributions  ·  <tspan fill="#f3fbff" font-weight="700">{active}</tspan> active days</text>
+<path d="M24 59H976" stroke="#28414b"/>
+<g fill="#a2bcc7" font-size="12">{days}{''.join(labels)}</g>
 {''.join(calendar_svg)}
-<g>{''.join(reversed(snake))}</g>
-<line x1="29" y1="207" x2="971" y2="207" stroke="#26414a"/>
-<text x="29" y="228" font-size="11" fill="#91a8b2">GitHub calendar · refreshed automatically · animation is decorative</text>
-<text x="738" y="228" text-anchor="end" font-size="10" fill="#91a8b2">Less</text>{legend}<text x="846" y="228" font-size="10" fill="#91a8b2">More</text>
-</g>
-</svg>'''
+<g class="motion">{''.join(flashes)}<g clip-path="url(#grid)">{''.join(reversed(snake))}</g></g>
+<g fill="#9ab4c3" font-size="12">
+<text x="24" y="248">{start:%d %b %Y}  —  {last:%d %b %Y}</text>
+<text x="829" y="248" text-anchor="end">Less</text>{legend}<text x="935" y="248">More</text>
+</g></g></svg>'''
 
 
 def main():

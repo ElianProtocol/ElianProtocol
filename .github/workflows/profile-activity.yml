@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_activity.py'
+      - 'scripts/test_activity.py'
       - '.github/workflows/profile-activity.yml'
 
 permissions:
@@ -24,6 +25,8 @@ jobs:
     steps:
       - name: Checkout profile
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Test animation timing
+        run: python3 scripts/test_activity.py
       - name: Render contribution animation
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

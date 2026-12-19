@@ -48,12 +48,12 @@
 
 ## Активность
 
-<img src="assets/activity.svg" width="100%" alt="Animated GitHub contribution activity and statistics">
+<img src="assets/activity.svg?v=2" width="100%" alt="Animated GitHub contribution activity and statistics">
 
 <details>
 <summary>Как устроена эта визуализация</summary>
 
-График формируется из календаря доступных GitHub Contributions. Анимация встроена в SVG; обновление выполняется GitHub Actions при доступном API. Изображения хранятся в этом репозитории. Статистика отражает активность GitHub, а не уровень квалификации.
+График формируется из календаря доступных GitHub Contributions. Червячок проходит по календарю, клетки гаснут при касании, а затем восстанавливаются. SVG автоматически обновляется через GitHub Actions при доступном API. Изображения хранятся в этом репозитории. Статистика отражает активность GitHub, а не уровень квалификации.
 
 </details>
 
@@ -62,4 +62,3 @@
 [Все репозитории](https://github.com/ElianProtocol?tab=repositories) · [Профиль GitHub](https://github.com/ElianProtocol)
 
 </div>
-
