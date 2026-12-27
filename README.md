@@ -27,7 +27,7 @@
 >
 > 448 учебных схем · 20 практических руководств · 12 визуальных тренажёров · 384 автоматические проверки релиза.
 >
-> [Открытая оболочка PWA](https://github.com/ElianProtocol/kernvik-academy-web) · [Сайт академии](https://elianprotocol.github.io/kernvik-academy-web/)
+> [Открытая оболочка PWA](https://github.com/ElianProtocol/kernvik-academy-web)
 
 ### 01 · [KERNVIK Homelab](https://github.com/kernvik/kernvik-homelab)
 
