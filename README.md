@@ -49,8 +49,8 @@
 
 ### Утилиты и автоматизация
 
-- [**network-pinger**](https://github.com/ElianProtocol/network-pinger) — последовательная проверка доступности веб-ресурсов, обработка сетевых ошибок и журналирование на Go.
-- [**linux-log-rotator**](https://github.com/ElianProtocol/linux-log-rotator) — учебная утилита для проверки, ротации и инициализации журналов Linux.
+- [**network-pinger**](https://github.com/ElianProtocol/network-pinger) — HTTP-проверки с различием сетевой доступности и статуса, таймаутом и JSONL-журналом. [![Go CI](https://github.com/ElianProtocol/network-pinger/actions/workflows/ci.yml/badge.svg)](https://github.com/ElianProtocol/network-pinger/actions/workflows/ci.yml)
+- [**linux-log-rotator**](https://github.com/ElianProtocol/linux-log-rotator) — учебная ротация журналов остановленного приложения с сохранением уникальных архивов. [![Go CI](https://github.com/ElianProtocol/linux-log-rotator/actions/workflows/ci.yml/badge.svg)](https://github.com/ElianProtocol/linux-log-rotator/actions/workflows/ci.yml)
 
 <details>
 <summary><b>Другие разработки KERNVIK</b></summary>
@@ -64,7 +64,9 @@
 
 </details>
 
-Открытая часть портфолио доступна в [организации KERNVIK](https://github.com/kernvik). Закрытый код, личные данные и учебные материалы не публикуются.
+Открытая часть портфолио доступна в [организации KERNVIK](https://github.com/kernvik). Закрытый код, личные данные и текущие закрытые учебные материалы не входят в публичные сборки.
+
+Обе Go-утилиты проверены на локальных синтетических данных: тесты, `go vet` и сборка. Не заявляю их готовность к промышленной эксплуатации.
 
 ## Технологии
 
