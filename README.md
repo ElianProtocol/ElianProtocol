@@ -1,56 +1,37 @@
-<div align="center">
+<img src="assets/banner.svg" width="100%" alt="ElianProtocol — Junior System Administrator. Linux, Docker, сети и мониторинг.">
 
-<img src="assets/banner.svg" width="100%" alt="ElianProtocol — KERNVIK, Cybersecurity, Blue Team, Linux and Networks">
+**Ищу работу младшим системным администратором.** Мне интересны поддержка рабочих мест, администрирование Linux и диагностика локальных сетей.
 
-[![Focus](https://img.shields.io/badge/Focus-Blue%20Team%20%2F%20SOC-24c79b?style=flat-square&labelColor=132631)](#направление)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Engineering-58a6ff?style=flat-square&labelColor=132631)](#проекты)
-[![KERNVIK](https://img.shields.io/badge/KERNVIK-Projects-f0bc58?style=flat-square&labelColor=132631)](https://github.com/kernvik)
+Учусь на 4-м курсе по профилю «Кибербезопасность информационных систем». Работаю в группе мониторинга контактного центра банка. Дома настраиваю Linux-сервисы и воспроизвожу типичные сбои. В [KERNVIK](https://github.com/kernvik) публикую конфигурации, инструкции и результаты проверок.
 
-[Направление](#направление) · [Проекты](#проекты) · [Технологии](#технологии) · [Активность](#активность)
+## Домашняя лаборатория
 
-</div>
+[**KERNVIK Homelab**](https://github.com/kernvik/kernvik-homelab) объединяет восемь лабораторных работ. Для них я развернул Debian 13 в VirtualBox, установил Docker Engine и настроил доступ к GitHub по SSH.
 
-## Направление
+Для [**KERNVIK MonitorBox**](https://github.com/kernvik/kernvik-monitoring) подготовил конфигурацию Docker Compose с Uptime Kuma. В той же сети Docker запустил Nginx и настроил проверку его доступности по HTTP каждые 20 секунд.
 
-Студент 4-го курса технического вуза, кафедра кибербезопасности информационных систем. Получаю опыт работы в банковском мониторинге и развиваюсь в технической информационной безопасности.
+<a href="https://github.com/kernvik/kernvik-homelab/blob/main/docs/ARCHITECTURE.md"><img src="assets/stack.svg" width="100%" alt="Схема стенда. Uptime Kuma проверяет Nginx по HTTP каждые 20 секунд и хранит историю в томе Docker."></a>
 
-**Цель:** стажировка или junior-позиция в SOC / Blue Team, мониторинге событий ИБ и реагировании на инциденты.
+### Что проверил на стенде
 
-- **Практика:** домашняя лаборатория Linux, сети, мониторинг инфраструктуры и автоматизация.
-- **KERNVIK:** собственные инженерные проекты с документацией, тестированием и исследованием отказов.
-- **ВКР:** исследование событий журнала регистрации 1С, выявление потенциальных инцидентов и обоснование их критичности (в процессе).
+- [**Отказ Nginx**](https://github.com/kernvik/kernvik-homelab/tree/main/05-incident). Остановил тестовый контейнер и дождался статуса `DOWN`. После запуска проверил, что статус вернулся к `UP` и оба события появились в истории.
+- [**Сохранность данных Docker**](https://github.com/kernvik/kernvik-homelab/tree/main/06-persistence). Пересоздал контейнер Uptime Kuma с тем же томом. Настройки, графики и история сбоя сохранились.
+- [**Восстановление SQLite**](https://github.com/kernvik/kernvik-homelab/tree/main/08-backup). Восстановил отдельную базу метрик из локальной копии. Сверил число записей с исходной базой и проверил права на восстановленный файл.
 
-## Проекты
+## Инструменты и навыки
 
-> [!NOTE]
-> **Актуальный релиз · KERNVIK Security Academy 6.0.1**
->
-> 448 учебных схем · 20 практических руководств · 12 визуальных тренажёров · 384 автоматические проверки релиза.
->
-> [Открытая оболочка PWA](https://github.com/ElianProtocol/kernvik-academy-web)
+| Направление | Что делаю |
+| --- | --- |
+| Linux | В Debian устанавливаю пакеты через APT, управляю службами через systemd, проверяю права и читаю журналы. В Astra Linux работаю как пользователь. |
+| Сети | Проверяю доступность узлов и маршруты через `ping` и `traceroute`. Изучаю TCP/IP, DNS, DHCP, NAT и VLAN. |
+| Windows | Устанавливаю ОС, проверяю загрузку ПК и оперативную память. Изучаю Active Directory и групповые политики. |
+| Автоматизация | Использую Bash, пишу учебные утилиты на Go, храню конфигурации в Git и запускаю проверки через GitHub Actions. |
 
-### 01 · [KERNVIK Homelab](https://github.com/kernvik/kernvik-homelab)
+## Утилиты и проекты
 
-Документированная домашняя лаборатория системного администрирования: Debian, Docker, SSH, Nginx, диагностика отказов, сохранение данных контейнеров, эксперименты с метриками и резервными копиями. Подтверждённые результаты и ограничения описаны в репозитории.
-
-`Linux` `Docker Compose` `Nginx` `Git`
-
-### 02 · [KERNVIK MonitorBox](https://github.com/kernvik/kernvik-monitoring)
-
-Лабораторная сборка мониторинга на базе Uptime Kuma. Проверены обнаружение недоступности тестового сервиса и восстановление. [Foundation v0.1.0](https://github.com/kernvik/kernvik-monitoring/releases/tag/v0.1.0).
-
-`Docker` `HTTP` `Uptime Kuma`
-
-### 03 · [KERNVIK Security Academy](https://github.com/ElianProtocol/kernvik-academy-web)
-
-Персональная учебная платформа по ИБ и системному администрированию: теория, практика, карта знаний, видеотека и прогресс; авторизация, синхронизация между устройствами и зашифрованная офлайн-копия. Версия 6.0.1 завершила этап основной разработки и прошла автоматические проверки релиза. Учебные материалы защищены входом в аккаунт.
-
-`JavaScript` `Supabase` `PostgreSQL` `PWA`
-
-### Утилиты и автоматизация
-
-- [**network-pinger**](https://github.com/ElianProtocol/network-pinger) — HTTP-проверки с различием сетевой доступности и статуса, таймаутом и JSONL-журналом. [![Go CI](https://github.com/ElianProtocol/network-pinger/actions/workflows/ci.yml/badge.svg)](https://github.com/ElianProtocol/network-pinger/actions/workflows/ci.yml)
-- [**linux-log-rotator**](https://github.com/ElianProtocol/linux-log-rotator) — учебная ротация журналов остановленного приложения с сохранением уникальных архивов. [![Go CI](https://github.com/ElianProtocol/linux-log-rotator/actions/workflows/ci.yml/badge.svg)](https://github.com/ElianProtocol/linux-log-rotator/actions/workflows/ci.yml)
+- [**Network Pinger**](https://github.com/ElianProtocol/network-pinger) проверяет HTTP-сервисы, различает тайм-аут и ответ с кодом ошибки, записывает результаты в журнал JSONL.
+- [**Linux Log Rotator**](https://github.com/ElianProtocol/linux-log-rotator) создаёт архив журнала остановленного приложения и подготавливает пустой файл для следующего запуска. При совпадении имён сохраняет оба архива.
+- [**KERNVIK Security Academy**](https://github.com/ElianProtocol/kernvik-academy-web) — моя учебная платформа по системному администрированию и ИБ. В открытом репозитории есть клиентская часть, тесты и история релизов. На планшете можно заниматься офлайн.
 
 <details>
 <summary><b>Другие разработки KERNVIK</b></summary>
@@ -64,45 +45,25 @@
 
 </details>
 
-Открытая часть портфолио доступна в [организации KERNVIK](https://github.com/kernvik). Закрытый код, личные данные и текущие закрытые учебные материалы не входят в публичные сборки.
+## Что изучаю дальше
 
-Обе Go-утилиты проверены на локальных синтетических данных: тесты, `go vet` и сборка. Не заявляю их готовность к промышленной эксплуатации.
-
-## Технологии
-
-<img src="assets/stack.svg" width="100%" alt="Go, Linux, Git, Docker — практическое знакомство; Python, Networks и SOC/SIEM — в процессе изучения">
-
-| Использую в личных и учебных проектах | Углубляю знания |
-| :--- | :--- |
-| Go, Linux, Git, Docker / Compose | TCP/IP, DNS, HTTP/TLS, Wireshark |
-| JavaScript, HTML, CSS, Python, SQLite | Windows, Active Directory, журналы событий |
-| Supabase, PostgreSQL, GitHub Actions | SOC, SIEM, анализ алертов и расследования |
-
-Коммерческий опыт в технической ИБ ещё предстоит получить. Практические результаты отражены в документации проектов.
-
-## План развития
-
-- [x] Учебные утилиты на Go
-- [x] Домашняя лаборатория и базовый мониторинг сервисов
-- [x] Учебная платформа KERNVIK Security Academy
-- [ ] Сетевой анализ и углубление TCP/IP
-- [ ] Linux, Windows и анализ журналов событий
-- [ ] Учебная SIEM и отчёты по расследованиям
-- [ ] Правила обнаружения инцидентов в журнале 1С для ВКР
+- Планирую настроить домен Active Directory на Windows Server, подключить клиентский ПК и проверить применение групповых политик.
+- На Debian хочу проверить запуск резервного копирования по расписанию и восстановление с отдельного носителя.
+- Для выпускной работы изучаю журнал регистрации 1С и способы оценивать критичность событий.
 
 ## Активность
 
-<img src="assets/activity.svg?v=2" width="100%" alt="Animated GitHub contribution activity and statistics">
+<img src="assets/activity.svg?v=2" width="100%" alt="Анимированный календарь активности ElianProtocol на GitHub">
 
 <details>
 <summary>Как устроена эта визуализация</summary>
 
-График формируется из календаря доступных GitHub Contributions. Червячок проходит по календарю, клетки гаснут при касании и восстанавливаются. SVG обновляется через GitHub Actions при доступном API. Статистика отражает активность GitHub, а не уровень квалификации.
+GitHub Actions строит SVG по календарю активности. Червячок проходит по клеткам, которые гаснут при касании и постепенно загораются снова.
 
 </details>
 
 <div align="center">
 
-[Все репозитории](https://github.com/ElianProtocol?tab=repositories) · [KERNVIK](https://github.com/kernvik)
+[Все репозитории](https://github.com/ElianProtocol?tab=repositories) &nbsp; [KERNVIK](https://github.com/kernvik)
 
 </div>
