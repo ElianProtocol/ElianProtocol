@@ -1,22 +1,20 @@
 <img src="assets/banner.svg" width="100%" alt="ElianProtocol — Junior System Administrator. Linux, Docker, сети и мониторинг.">
 
-Мне интересны поддержка рабочих мест, администрирование Linux и диагностика локальных сетей.
+Собрал [**домашнюю лабораторию**](https://github.com/kernvik/kernvik-homelab) на Debian и Docker. Написал две утилиты на Go для [проверки доступности сайтов](https://github.com/ElianProtocol/network-pinger) и [ротации логов](https://github.com/ElianProtocol/linux-log-rotator).
 
-Учусь на 4-м курсе по профилю «Кибербезопасность информационных систем». Работаю в группе мониторинга контактного центра банка. Дома настраиваю Linux-сервисы и воспроизвожу типичные сбои. В [KERNVIK](https://github.com/kernvik) публикую конфигурации, инструкции и результаты проверок.
+## Как устроен стенд
 
-## Домашняя лаборатория
-
-[**KERNVIK Homelab**](https://github.com/kernvik/kernvik-homelab) объединяет восемь лабораторных работ. Для них я развернул Debian 13 в VirtualBox, установил Docker Engine и настроил доступ к GitHub по SSH.
-
-Для [**KERNVIK MonitorBox**](https://github.com/kernvik/kernvik-monitoring) подготовил конфигурацию Docker Compose с Uptime Kuma. В той же сети Docker запустил Nginx и настроил проверку его доступности по HTTP каждые 20 секунд.
+В VirtualBox установил Debian 13, настроил доступ к GitHub по SSH и развернул [KERNVIK MonitorBox](https://github.com/kernvik/kernvik-monitoring) через Docker Compose. Внутри сети Docker Uptime Kuma каждые 20 секунд проверяет, отвечает ли Nginx на HTTP-запросы.
 
 <a href="https://github.com/kernvik/kernvik-homelab/blob/main/docs/ARCHITECTURE.md"><img src="assets/stack.svg" width="100%" alt="Схема стенда. Uptime Kuma проверяет Nginx по HTTP каждые 20 секунд и хранит историю в томе Docker."></a>
 
-### Что проверил на стенде
+### Что проверил
 
 - [**Отказ Nginx**](https://github.com/kernvik/kernvik-homelab/tree/main/05-incident). Остановил тестовый контейнер и дождался статуса `DOWN`. После запуска проверил, что статус вернулся к `UP` и оба события появились в истории.
 - [**Сохранность данных Docker**](https://github.com/kernvik/kernvik-homelab/tree/main/06-persistence). Пересоздал контейнер Uptime Kuma с тем же томом. Настройки, графики и история сбоя сохранились.
 - [**Восстановление SQLite**](https://github.com/kernvik/kernvik-homelab/tree/main/08-backup). Восстановил отдельную базу метрик из локальной копии. Сверил число записей с исходной базой и проверил права на восстановленный файл.
+
+[Все 8 практических работ в KERNVIK Homelab →](https://github.com/kernvik/kernvik-homelab)
 
 ## Инструменты и навыки
 
@@ -45,7 +43,11 @@
 
 </details>
 
-## Что изучаю дальше
+## Обо мне
+
+Учусь на 4-м курсе по профилю «Кибербезопасность информационных систем». Работаю в группе мониторинга контактного центра банка.
+
+### Что изучаю дальше
 
 - Планирую настроить домен Active Directory на Windows Server, подключить клиентский ПК и проверить применение групповых политик.
 - На Debian хочу проверить запуск резервного копирования по расписанию и восстановление с отдельного носителя.
