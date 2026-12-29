@@ -1,6 +1,5 @@
 <img src="assets/banner.svg" width="100%" alt="ElianProtocol — Junior System Administrator. Linux, Docker, сети и мониторинг.">
 
-Собрал [**домашнюю лабораторию**](https://github.com/kernvik/kernvik-homelab) на Debian и Docker. Написал две утилиты на Go для [проверки доступности сайтов](https://github.com/ElianProtocol/network-pinger) и [ротации логов](https://github.com/ElianProtocol/linux-log-rotator).
 
 ## Как устроен стенд
 
